@@ -9,7 +9,9 @@ jobs:
   test:
     strategy:
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        # macOS runners are often unavailable on forks (jobs queue for days), so
+        # only the upstream repository runs the macOS job.
+        os: ${{ github.repository == 'djc/instant-epp' && fromJSON('["ubuntu-latest", "macos-latest", "windows-latest"]') || fromJSON('["ubuntu-latest", "windows-latest"]') }}
         rust: [stable, beta]
         exclude:
           - os: macos-latest
